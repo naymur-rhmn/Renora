@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import jwt, { JwtPayload } from "jsonwebtoken";
 
 type LoginState = {
   success: true;
@@ -47,7 +48,15 @@ export const createLogin = async (
       sameSite: "lax",
     });
 
-    redirect("/dashboard");
+    const decodedToken = jwt.decode(result.data.accessToken) as JwtPayload;
+
+    if (decodedToken.role === "TENANT") {
+      redirect("/dashboard/tenant");
+    } else if (decodedToken.role === "LANDLORD") {
+      redirect("/dashboard/landlord");
+    } else if (decodedToken.role === "ADMIN") {
+      redirect("/dashboard/admin");
+    }
   }
 
   return result;
