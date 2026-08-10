@@ -1,19 +1,19 @@
 import { getProfile } from "@/service/getProfile";
-import Footer from "./_components/Footer";
-import Navbar from "./_components/Navbar";
+import Navbar from "./_components/shared/Navbar";
+import Footer from "./_components/shared/Footer";
 
 export default async function PrimaryLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode;
+    children: React.ReactNode;
 }>) {
-  const user = await getProfile();
-  console.log(user);
-  return (
-    <main>
-      <Navbar user={user} />
-      {children}
-      <Footer />
-    </main>
-  );
+    const user = await getProfile();
+    console.log(user);
+    return (
+        <main>
+            <Navbar user={user} />
+            {children}
+            {/* <Footer /> */}
+        </main>
+    );
 }

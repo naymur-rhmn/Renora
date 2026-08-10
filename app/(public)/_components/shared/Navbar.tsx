@@ -6,7 +6,7 @@ import { Menu } from "lucide-react";
 import Sidebar from "./Sidebar";
 import Logo from "./Logo";
 import { ProfileDropdown } from "./Profile-dropdown";
-import { IUser } from "../_interface/interface";
+import { IUser } from "../../_interface/interface";
 import { logout } from "@/service/logout";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";

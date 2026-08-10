@@ -1,9 +1,26 @@
 import { JwtPayload } from "jsonwebtoken";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+
 import { jwtUtils } from "./utils/jwt";
 
 const AUTH_ROUTES = ["/auth/login", "/auth/register"];
+
+const PUBLIC_ROUTES = ["/", "/properties", "/auth/login", "/auth/register"];
+
+const PROTECTED_ROUTES = ["/dashboard", "/payment", "/payments", "/profile"];
+
+const DASHBOARD_ROLES = {
+    "/dashboard/admin": "ADMIN",
+    "/dashboard/tenant": "TENANT",
+    "/dashboard/landlord": "LANDLORD",
+};
+
+const ROLE_DASHBOARD = {
+    ADMIN: "/dashboard/admin",
+    TENANT: "/dashboard/tenant",
+    LANDLORD: "/dashboard/landlord",
+};
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
@@ -12,6 +29,9 @@ export function proxy(request: NextRequest) {
 
     let userRole: string | null = null;
 
+    /**
+     * Verify token if exists
+     */
     if (accessToken) {
         const decoded = jwtUtils.verifyToken(
             accessToken,
@@ -31,48 +51,41 @@ export function proxy(request: NextRequest) {
         userRole = (decoded.data as JwtPayload).role;
     }
 
-    // Logged-in users shouldn't access login/register
-    if (accessToken && AUTH_ROUTES.includes(pathname)) {
-        switch (userRole) {
-            case "TENANT":
-                return NextResponse.redirect(
-                    new URL("/dashboard/tenant", request.url),
-                );
+    /**
+     * Logged-in user should not access login/register
+     */
+    if (
+        accessToken &&
+        AUTH_ROUTES.some((route) => pathname.startsWith(route))
+    ) {
+        const dashboard =
+            ROLE_DASHBOARD[userRole as keyof typeof ROLE_DASHBOARD];
 
-            case "LANDLORD":
-                return NextResponse.redirect(
-                    new URL("/dashboard/landlord", request.url),
-                );
-
-            case "ADMIN":
-                return NextResponse.redirect(
-                    new URL("/dashboard/admin", request.url),
-                );
-
-            default:
-                return NextResponse.redirect(new URL("/", request.url));
-        }
+        return NextResponse.redirect(new URL(dashboard || "/", request.url));
     }
 
-    // Protect dashboard only
-    if (pathname.startsWith("/dashboard")) {
-        if (!accessToken) {
-            return NextResponse.redirect(new URL("/auth/login", request.url));
-        }
+    /**
+     * Protect private routes
+     */
+    const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
+        pathname.startsWith(route),
+    );
 
-        if (pathname.startsWith("/dashboard/tenant") && userRole !== "TENANT") {
-            return NextResponse.rewrite(new URL("/not-found", request.url));
-        }
+    if (isProtectedRoute && !accessToken) {
+        return NextResponse.redirect(new URL("/auth/login", request.url));
+    }
 
-        if (
-            pathname.startsWith("/dashboard/landlord") &&
-            userRole !== "LANDLORD"
-        ) {
-            return NextResponse.rewrite(new URL("/not-found", request.url));
-        }
+    /**
+     * Role based dashboard protection
+     */
+    for (const route in DASHBOARD_ROLES) {
+        if (pathname.startsWith(route)) {
+            const requiredRole =
+                DASHBOARD_ROLES[route as keyof typeof DASHBOARD_ROLES];
 
-        if (pathname.startsWith("/dashboard/admin") && userRole !== "ADMIN") {
-            return NextResponse.rewrite(new URL("/not-found", request.url));
+            if (userRole !== requiredRole) {
+                return NextResponse.rewrite(new URL("/not-found", request.url));
+            }
         }
     }
 
