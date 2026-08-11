@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
             },
             {
                 protocol: "https",
-                hostname: "images.unsplash.com", // Good to add as well for standard Unsplash photos
+                hostname: "images.unsplash.com", // for standard Unsplash photos
+            },
+            {
+                protocol: "https",
+                hostname: "unsplash.com",
             },
         ],
     },

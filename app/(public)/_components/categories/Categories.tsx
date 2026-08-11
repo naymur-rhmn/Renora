@@ -18,12 +18,12 @@ import {
     MapPinHouse,
 } from "lucide-react";
 import { getCategories } from "@/service/getCategories";
-import { Category } from "../../types";
+import { Category } from "../../_types/types";
 
 export default async function Categories() {
     const data = await getCategories();
     const categories = data.data.categories;
-    console.log(categories);
+
     const categoryIcons: Record<string, LucideIcon> = {
         APARTMENT: Building2,
         HOUSE: House,
@@ -49,7 +49,7 @@ export default async function Categories() {
                         "Find the perfect property that matches your needs."
                     }
                 />
-                <div className="mt-16">
+                <div className="gap-between-title">
                     <div className="grid gap-6 md:grid-cols-4 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
                         {categoryWithIcon.map((category: Category) => {
                             return (

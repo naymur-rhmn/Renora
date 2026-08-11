@@ -136,4 +136,7 @@
     .section-margin {
         @apply py-16;
     }
+    .gap-between-title {
+        @apply mt-16;
+    }
 }
