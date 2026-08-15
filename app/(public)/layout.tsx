@@ -13,7 +13,7 @@ export default async function PrimaryLayout({
         <main>
             <Navbar user={user} />
             {children}
-            {/* <Footer /> */}
+            <Footer />
         </main>
     );
 }

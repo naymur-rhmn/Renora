@@ -26,7 +26,7 @@ export default function AudienceSection() {
                 <div className="gap-between-title">
                     <div className="grid gap-5 lg:grid-cols-2">
                         {/* Renters */}
-                        <div className="group relative min-h-[500px] overflow-hidden rounded-3xl border bg-muted">
+                        <div className="group relative min-h-125 overflow-hidden rounded-3xl border bg-muted">
                             {/* Background image */}
                             <img
                                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
@@ -34,7 +34,7 @@ export default function AudienceSection() {
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             {/* Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
+                            <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/10" />
                             {/* Content */}
                             <div className="relative flex h-full flex-col justify-between p-7 text-white sm:p-10 lg:p-12">
                                 <div className="flex items-center justify-between">
@@ -78,7 +78,7 @@ export default function AudienceSection() {
                             </div>
                         </div>
                         {/* Property Owners */}
-                        <div className="group relative min-h-[500px] overflow-hidden rounded-3xl border bg-muted">
+                        <div className="group relative min-h-125 overflow-hidden rounded-3xl border bg-muted">
                             {/* Background image */}
                             <img
                                 src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab"
@@ -86,7 +86,7 @@ export default function AudienceSection() {
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             {/* Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
+                            <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/50 to-black/10" />
                             {/* Content */}
                             <div className="relative flex h-full flex-col justify-between p-7 text-white sm:p-10 lg:p-12">
                                 <div className="flex items-center justify-between">
