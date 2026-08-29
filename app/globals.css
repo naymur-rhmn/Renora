@@ -200,6 +200,9 @@
         @apply bg-background text-foreground;
         letter-spacing: var(--tracking-normal);
     }
+    .swiper-pagination-bullet-active {
+        background-color: var(--primary) !important;
+    }
 }
 
 @layer components {
